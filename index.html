@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Programs</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+    margin-bottom:40px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.card h2{
+    color:#facc15;
+    font-size:20px;
+}
+
+pre{
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+    overflow-x:auto;
+    color:#22c55e;
+}
+
+button{
+    background:#38bdf8;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.output{
+    color:#f87171;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>IoT Programs</h1>
+
+<div class="container">
+
+<!-- 1 -->
+<div class="card">
+<h2>1. Addition and Multiplication</h2>
+
+<pre id="code1">
+#include <REG51.H>
+
+unsigned char a, b;
+
+void main()
+{
+    a = 0x05;
+    b = 0x03;
+
+    P1 = a + b;
+    P2 = a * b;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code1')">Copy Code</button>
+
+<div class="output">
+Output:
+P1 = 08H
+P2 = 0FH
+</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<h2>2. Transfer Between Register</h2>
+
+<pre id="code2">
+#include <REG51.H>
+
+void main()
+{
+    unsigned char a, b;
+
+    a = 0x25;
+    b = a;
+
+    P1 = b;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code2')">Copy Code</button>
+
+<div class="output">
+Output:
+P1 = 25H
+</div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<h2>3. Transfer Between Memory and Register</h2>
+
+<pre id="code3">
+#include <REG51.H>
+
+unsigned char memory_data;
+unsigned char reg_data;
+
+void main()
+{
+    memory_data = 0x45;
+    reg_data = memory_data;
+
+    P1 = reg_data;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code3')">Copy Code</button>
+
+<div class="output">
+Output:
+P1 = 45H
+</div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<h2>4. Subtraction and Division</h2>
+
+<pre id="code4">
+#include <REG51.H>
+
+unsigned char a, b, sub, div1;
+
+void main()
+{
+    a = 0x05;
+    b = 0x03;
+
+    sub = a - b;
+    div1 = a / b;
+
+    P1 = sub;
+    P2 = div1;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code4')">Copy Code</button>
+
+<div class="output">
+Output:
+P1 = 02H
+P2 = 01H
+</div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<h2>5. ALU Operation</h2>
+
+<pre id="code5">
+#include <REG51.H>
+
+unsigned char a, b;
+unsigned char add, sub, mul, div1;
+
+void main()
+{
+    a = 0x08;
+    b = 0x02;
+
+    add = a + b;
+    sub = a - b;
+    mul = a * b;
+    div1 = a / b;
+
+    P0 = add;
+    P1 = sub;
+    P2 = mul;
+    P3 = div1;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code5')">Copy Code</button>
+
+<div class="output">
+Output:
+P0=0AH
+P1=06H
+P2=10H
+P3=04H
+</div>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<h2>6. Arithmetic Operation</h2>
+
+<pre id="code6">
+#include <REG51.H>
+
+unsigned char a, b;
+unsigned char add, sub, mul, div1;
+
+void main()
+{
+    a = 0x08;
+    b = 0x02;
+
+    add = a + b;
+    sub = a - b;
+    mul = a * b;
+    div1 = a / b;
+
+    P0 = add;
+    P1 = sub;
+    P2 = mul;
+    P3 = div1;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code6')">Copy Code</button>
+
+<div class="output">
+Output:
+Arithmetic Results Displayed
+</div>
+</div>
+
+<!-- 7 -->
+<div class="card">
+<h2>7. Logical Operation</h2>
+
+<pre id="code7">
+#include <REG51.H>
+
+unsigned char a = 0x05;
+unsigned char b = 0x03;
+
+unsigned char and1;
+unsigned char or1;
+unsigned char xor1;
+unsigned char not1;
+
+void main()
+{
+    and1 = a & b;
+    or1 = a | b;
+    xor1 = a ^ b;
+    not1 = ~a;
+
+    P0 = and1;
+    P1 = or1;
+    P2 = xor1;
+    P3 = not1;
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code7')">Copy Code</button>
+
+<div class="output">
+Output:
+Logical Operation Results
+</div>
+</div>
+
+<!-- 8 -->
+<div class="card">
+<h2>8. Communication Between IoT and Zigbee</h2>
+
+<pre id="code8">
+#include <REG51.H>
+
+void UART_Init()
+{
+    TMOD = 0x20;
+    TH1 = 0xFD;
+    SCON = 0x50;
+    TR1 = 1;
+}
+
+void UART_Send(char ch)
+{
+    SBUF = ch;
+
+    while(TI == 0);
+
+    TI = 0;
+}
+
+void main()
+{
+    UART_Init();
+
+    UART_Send('H');
+    UART_Send('I');
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code8')">Copy Code</button>
+
+<div class="output">
+Output:
+HI transmitted through UART
+</div>
+</div>
+
+<!-- 9 -->
+<div class="card">
+<h2>9. Compare Two Numbers</h2>
+
+<pre id="code9">
+#include <REGX51.H>
+
+unsigned char num1 = 25;
+unsigned char num2 = 15;
+
+void main()
+{
+    if(num1 > num2)
+    {
+        P1 = 0xFF;
+    }
+
+    else if(num1 < num2)
+    {
+        P1 = 0x00;
+    }
+
+    else
+    {
+        P1 = 0xAA;
+    }
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code9')">Copy Code</button>
+
+<div class="output">
+Output:
+P1 = FFH
+</div>
+</div>
+
+<!-- 10 -->
+<div class="card">
+<h2>10. Comparison Operation</h2>
+
+<pre id="code10">
+#include <REGX51.H>
+
+unsigned char a = 20;
+unsigned char b = 10;
+
+void main()
+{
+    if(a > b)
+    {
+        P1 = 0x01;
+    }
+
+    if(a < b)
+    {
+        P1 = 0x02;
+    }
+
+    if(a == b)
+    {
+        P1 = 0x03;
+    }
+
+    while(1);
+}
+</pre>
+
+<button onclick="copyCode('code10')">Copy Code</button>
+
+<div class="output">
+Output:
+P1 = 01H
+</div>
+</div>
+
+<!-- 11 -->
+<div class="card">
+<h2>11. Sensor with Raspberry Pi</h2>
+
+<pre id="code11">
+from machine import Pin, time_pulse_us
+import time
+
+trig = Pin(3, Pin.OUT)
+echo = Pin(2, Pin.IN)
+
+while True:
+
+    trig.low()
+    time.sleep_us(2)
+
+    trig.high()
+    time.sleep_us(10)
+
+    trig.low()
+
+    duration = time_pulse_us(echo, 1)
+
+    distance = duration / 58
+
+    print("Distance:", distance, "cm")
+
+    time.sleep(1)
+</pre>
+
+<button onclick="copyCode('code11')">Copy Code</button>
+
+<div class="output">
+Output:
+Distance value displayed in cm
+</div>
+</div>
+
+<!-- 12 -->
+<div class="card">
+<h2>12. Cloud Platform to Log the Data</h2>
+
+<pre id="code12">
+import requests
+import time
+import random
+
+API_KEY = "GXLCEU1QRXDW3PN0"
+
+for i in range(5):
+
+    temperature = random.randint(25, 35)
+
+    url = "https://api.thingspeak.com/update?api_key={}&field1={}".format(API_KEY, temperature)
+
+    requests.get(url)
+
+    print("Data Uploaded:", temperature)
+
+    time.sleep(15)
+</pre>
+
+<button onclick="copyCode('code12')">Copy Code</button>
+
+<div class="output">
+Output:
+Temperature uploaded to ThingSpeak
+</div>
+</div>
+
+<!-- 13 -->
+<div class="card">
+<h2>13. Arduino Platform Sample Program</h2>
+
+<pre id="code13">
+void setup()
+{
+    pinMode(13, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(13, HIGH);
+
+    delay(1000);
+
+    digitalWrite(13, LOW);
+
+    delay(1000);
+}
+</pre>
+
+<button onclick="copyCode('code13')">Copy Code</button>
+
+<div class="output">
+Output:
+LED Blinking
+</div>
+</div>
+
+<!-- 14 -->
+<div class="card">
+<h2>14. Serial Communication Program</h2>
+
+<pre id="code14">
+void setup()
+{
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    Serial.println("Data Sent to Arduino");
+
+    delay(1000);
+}
+</pre>
+
+<button onclick="copyCode('code14')">Copy Code</button>
+
+<div class="output">
+Output:
+Data Sent to Arduino
+</div>
+</div>
+
+<!-- 15 -->
+<div class="card">
+<h2>15. Raspberry Pi Upload Data to Cloud</h2>
+
+<pre id="code15">
+import requests
+import time
+import random
+
+API_KEY = "GXLCEU1QRXDW3PN0"
+
+for i in range(5):
+
+    temperature = random.randint(25, 35)
+
+    url = "https://api.thingspeak.com/update?api_key={}&field1={}".format(API_KEY, temperature)
+
+    requests.get(url)
+
+    print("Data Uploaded:", temperature)
+
+    time.sleep(15)
+</pre>
+
+<button onclick="copyCode('code15')">Copy Code</button>
+
+<div class="output">
+Output:
+Cloud Data Uploaded Successfully
+</div>
+</div>
+
+</div>
+
+<script>
+function copyCode(id)
+{
+    let code = document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(code);
+
+    alert("Code Copied!");
+}
+</script>
+
+</body>
+</html>
